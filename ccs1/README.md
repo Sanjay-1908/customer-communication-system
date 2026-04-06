@@ -313,54 +313,7 @@ open → in_progress → waiting → resolved → closed
 
 ---
 
-## 🚀 Deployment Guide
-
-### GitHub Deployment (Source Code)
-
-1. **Initialize Git Repository:**
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit for CCS"
-   ```
-2. **Create a GitHub Repository:** Go to GitHub and create a new public/private repository.
-3. **Push Code:**
-   ```bash
-   git remote add origin https://github.com/yourusername/your-repo-name.git
-   git branch -M main
-   git push -u origin main
-   ```
-
-### Vercel / Render Deployment (Production)
-
-Since this project has a Node.js backend and a Vite React frontend, the best approach is to deploy the backend to Render (Vercel is serverless and not ideal for Socket.io) and the frontend to Vercel.
-
-#### Backend (Render.com)
-1. Go to [Render](https://render.com) and create a **Web Service**.
-2. Connect your GitHub repository.
-3. Configure:
-   - Root Directory: `server`
-   - Build Command: `npm install`
-   - Start Command: `npm start`
-4. **Environment Variables:** Add all variables from your `server/.env` file. (Make sure to update `CLIENT_URL` to your future Vercel URL, and `MONGODB_URI` point to MongoDB Atlas).
-5. Deploy! Render will give you a backend URL (e.g., `https://ccs-backend.onrender.com`).
-
-#### Frontend (Vercel)
-1. Go to [Vercel](https://vercel.com) and click **Add New** -> **Project**.
-2. Connect your GitHub repository.
-3. Configure:
-   - Framework Preset: `Vite`
-   - Root Directory: `client`
-   - Build Command: `npm run build`
-   - Output Directory: `dist`
-4. **Environment Variables:**
-   - Add `VITE_API_URL` and set it to your Render backend URL (e.g., `https://ccs-backend.onrender.com`).
-5. Deploy!
-
-> **Note:** Once the frontend is deployed on Vercel, go back to your Render backend environment variables and change `CLIENT_URL` to your Vercel URL, so CORS and Socket.io allow connections.
-
----
-
 ## 📝 License
 
 MIT
+
