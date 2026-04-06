@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connect X — Customer Communication Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <script>
+      window.onerror = function(msg, url, lineNo, columnNo, error) {
+        var str = !error ? msg : error.stack;
+        document.body.innerHTML = '<div style="color:red;z-index:9999;position:fixed;top:0;left:0;background:white;padding:20px;width:100%;height:100%;overflow:auto;"><h2>Runtime Error Caught</h2><pre>' + str + '</pre></div>';
+        return false;
+      };
+      window.addEventListener('unhandledrejection', function(event) {
+        var str = !event.reason ? 'Unhandled Rejection' : (event.reason.stack || event.reason.message);
+        document.body.innerHTML = '<div style="color:red;z-index:9999;position:fixed;top:0;left:0;background:white;padding:20px;width:100%;height:100%;overflow:auto;"><h2>Promise Error Caught</h2><pre>' + str + '</pre></div>';
+      });
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
