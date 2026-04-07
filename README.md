@@ -1,16 +1,26 @@
-🚀 Customer Communication System (CCS)
-A full-stack customer communication platform built with Vite + React, Express.js, Node.js, and MongoDB. Supports real-time live chat via Socket.io, a ticket/support system, customer directory, and email management.
+# 🚀 Customer Communication System (CCS)
 
-📦 Tech Stack
-Layer	Technology
-Frontend	Vite, React 18, React Router v6, Tailwind CSS
-Backend	Node.js, Express.js
-Database	MongoDB + Mongoose ODM
-Real-time	Socket.io
-Auth	JWT (JSON Web Tokens) + bcryptjs
-Email	Nodemailer
-Dev tooling	Nodemon, Concurrently
-📁 Project Structure
+A full-stack customer communication platform built with **Vite + React**, **Express.js**, **Node.js**, and **MongoDB**. Supports real-time live chat via Socket.io, a ticket/support system, customer directory, and email management.
+
+---
+
+## 📦 Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Vite, React 18, React Router v6, Tailwind CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB + Mongoose ODM |
+| Real-time | Socket.io |
+| Auth | JWT (JSON Web Tokens) + bcryptjs |
+| Email | Nodemailer |
+| Dev tooling | Nodemon, Concurrently |
+
+---
+
+## 📁 Project Structure
+
+```
 customer-communication-system/
 ├── package.json              # Root scripts (dev, install:all)
 ├── server/                   # Express backend
@@ -76,18 +86,34 @@ customer-communication-system/
             ├── Customers.jsx
             ├── Emails.jsx
             └── NotFound.jsx
-⚡ Quick Start
-1. Prerequisites
-Node.js >= 18
-MongoDB running locally (mongodb://localhost:27017) or a MongoDB Atlas URI
-2. Install dependencies
+```
+
+---
+
+## ⚡ Quick Start
+
+### 1. Prerequisites
+
+- Node.js >= 18
+- MongoDB running locally (`mongodb://localhost:27017`) or a MongoDB Atlas URI
+
+### 2. Install dependencies
+
+```bash
 npm run install:all
+```
+
 This installs root, server, and client dependencies in one command.
 
-3. Configure environment
-cp server/.env.example server/.env
-Edit server/.env:
+### 3. Configure environment
 
+```bash
+cp server/.env.example server/.env
+```
+
+Edit `server/.env`:
+
+```env
 PORT=5000
 NODE_ENV=development
 MONGODB_URI=mongodb://localhost:27017/customer-comm-system
@@ -101,10 +127,16 @@ EMAIL_USER=your_email@gmail.com
 EMAIL_PASS=your_app_password
 
 CLIENT_URL=http://localhost:5173
-4. Seed the database
-cd server && node seed.js
-Output:
+```
 
+### 4. Seed the database
+
+```bash
+cd server && node seed.js
+```
+
+Output:
+```
 🌱 Connected to MongoDB for seeding...
 🗑️  Cleared existing data
 ✅ Created 3 users
@@ -117,45 +149,73 @@ Output:
    Admin  → admin@ccs.com  / password123
    Agent  → alice@ccs.com  / password123
    Agent  → bob@ccs.com    / password123
-5. Run the app
-cd .. && npm run dev
-Service	URL
-Frontend	http://localhost:5173
-Backend API	http://localhost:5000/api
-Health check	http://localhost:5000/api/health
-🔌 API Reference
-Authentication
-Method	Endpoint	Description	Auth
-POST	/api/auth/register	Register new user	Public
-POST	/api/auth/login	Login	Public
-GET	/api/auth/me	Get current user	🔒
-PUT	/api/auth/password	Update password	🔒
-Login request:
+```
 
+### 5. Run the app
+
+```bash
+cd .. && npm run dev
+```
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:5000/api |
+| Health check | http://localhost:5000/api/health |
+
+---
+
+## 🔌 API Reference
+
+### Authentication
+
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| POST | `/api/auth/register` | Register new user | Public |
+| POST | `/api/auth/login` | Login | Public |
+| GET | `/api/auth/me` | Get current user | 🔒 |
+| PUT | `/api/auth/password` | Update password | 🔒 |
+
+**Login request:**
+```json
 POST /api/auth/login
 { "email": "admin@ccs.com", "password": "password123" }
-Response:
+```
 
+**Response:**
+```json
 { "token": "eyJ...", "user": { "_id": "...", "name": "Admin", "role": "admin" } }
-Customers
-Method	Endpoint	Description	Auth
-GET	/api/customers	List customers (search, status, pagination)	🔒
-POST	/api/customers	Create customer	🔒
-GET	/api/customers/:id	Get customer by ID	🔒
-PUT	/api/customers/:id	Update customer	🔒
-DELETE	/api/customers/:id	Delete customer	🔒 Admin
-Query params: ?search=jane&status=active&page=1&limit=20
+```
 
-Tickets
-Method	Endpoint	Description	Auth
-GET	/api/tickets	List tickets (filter by status, priority, category)	🔒
-POST	/api/tickets	Create ticket	🔒
-GET	/api/tickets/:id	Get ticket + comments	🔒
-PUT	/api/tickets/:id	Update ticket (status, priority, assignee)	🔒
-POST	/api/tickets/:id/comments	Add comment	🔒
-DELETE	/api/tickets/:id	Delete ticket	🔒 Admin
-Create ticket:
+---
 
+### Customers
+
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| GET | `/api/customers` | List customers (search, status, pagination) | 🔒 |
+| POST | `/api/customers` | Create customer | 🔒 |
+| GET | `/api/customers/:id` | Get customer by ID | 🔒 |
+| PUT | `/api/customers/:id` | Update customer | 🔒 |
+| DELETE | `/api/customers/:id` | Delete customer | 🔒 Admin |
+
+**Query params:** `?search=jane&status=active&page=1&limit=20`
+
+---
+
+### Tickets
+
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| GET | `/api/tickets` | List tickets (filter by status, priority, category) | 🔒 |
+| POST | `/api/tickets` | Create ticket | 🔒 |
+| GET | `/api/tickets/:id` | Get ticket + comments | 🔒 |
+| PUT | `/api/tickets/:id` | Update ticket (status, priority, assignee) | 🔒 |
+| POST | `/api/tickets/:id/comments` | Add comment | 🔒 |
+| DELETE | `/api/tickets/:id` | Delete ticket | 🔒 Admin |
+
+**Create ticket:**
+```json
 POST /api/tickets
 {
   "title": "Bug: login fails",
@@ -165,50 +225,94 @@ POST /api/tickets
   "customer": "<customerId>",
   "assignedTo": "<userId>"
 }
-Chats
-Method	Endpoint	Description	Auth
-GET	/api/chats	List chats	🔒
-POST	/api/chats	Start new chat	🔒
-GET	/api/chats/:id	Get chat + messages	🔒
-PUT	/api/chats/:id	Update chat status	🔒
-POST	/api/chats/:id/messages	Send message	🔒
-Emails
-Method	Endpoint	Description	Auth
-GET	/api/emails	List emails	🔒
-POST	/api/emails/send	Send email	🔒
-POST	/api/emails/draft	Save draft	🔒
-GET	/api/emails/:id	Get email	🔒
-DELETE	/api/emails/:id	Delete email	🔒
-Dashboard
-Method	Endpoint	Description	Auth
-GET	/api/dashboard/stats	Aggregate stats	🔒
-🔄 Socket.io Events
-Client → Server
-Event	Payload	Description
-user:join	userId	Register user online
-chat:join	chatId	Join a chat room
-chat:leave	chatId	Leave a chat room
-chat:message	{ chatId, content, senderId }	Send chat message
-chat:typing	{ chatId, userId, userName, isTyping }	Typing indicator
-Server → Client
-Event	Payload	Description
-users:online	[userId, ...]	Online users list
-chat:message	{ chatId, message }	New message
-chat:typing	{ userName, isTyping }	Typing indicator
-ticket:new	ticket	New ticket created
-ticket:updated	ticket	Ticket status changed
-notification:new	{ type, message }	General notification
-🛡️ User Roles
-Role	Access
-admin	Full access — manage users, delete records
-agent	Manage tickets/chats assigned to them
-viewer	Read-only access
-🌱 Ticket Status Flow
+```
+
+---
+
+### Chats
+
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| GET | `/api/chats` | List chats | 🔒 |
+| POST | `/api/chats` | Start new chat | 🔒 |
+| GET | `/api/chats/:id` | Get chat + messages | 🔒 |
+| PUT | `/api/chats/:id` | Update chat status | 🔒 |
+| POST | `/api/chats/:id/messages` | Send message | 🔒 |
+
+---
+
+### Emails
+
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| GET | `/api/emails` | List emails | 🔒 |
+| POST | `/api/emails/send` | Send email | 🔒 |
+| POST | `/api/emails/draft` | Save draft | 🔒 |
+| GET | `/api/emails/:id` | Get email | 🔒 |
+| DELETE | `/api/emails/:id` | Delete email | 🔒 |
+
+---
+
+### Dashboard
+
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| GET | `/api/dashboard/stats` | Aggregate stats | 🔒 |
+
+---
+
+## 🔄 Socket.io Events
+
+### Client → Server
+
+| Event | Payload | Description |
+|---|---|---|
+| `user:join` | `userId` | Register user online |
+| `chat:join` | `chatId` | Join a chat room |
+| `chat:leave` | `chatId` | Leave a chat room |
+| `chat:message` | `{ chatId, content, senderId }` | Send chat message |
+| `chat:typing` | `{ chatId, userId, userName, isTyping }` | Typing indicator |
+
+### Server → Client
+
+| Event | Payload | Description |
+|---|---|---|
+| `users:online` | `[userId, ...]` | Online users list |
+| `chat:message` | `{ chatId, message }` | New message |
+| `chat:typing` | `{ userName, isTyping }` | Typing indicator |
+| `ticket:new` | `ticket` | New ticket created |
+| `ticket:updated` | `ticket` | Ticket status changed |
+| `notification:new` | `{ type, message }` | General notification |
+
+---
+
+## 🛡️ User Roles
+
+| Role | Access |
+|---|---|
+| `admin` | Full access — manage users, delete records |
+| `agent` | Manage tickets/chats assigned to them |
+| `viewer` | Read-only access |
+
+---
+
+## 🌱 Ticket Status Flow
+
+```
 open → in_progress → waiting → resolved → closed
-📧 Email Setup (Gmail)
-Enable 2-Factor Authentication on your Google account
-Go to Google Account → Security → App Passwords
-Generate an App Password for "Mail"
-Use it as EMAIL_PASS in .env
-📝 License
+```
+
+---
+
+## 📧 Email Setup (Gmail)
+
+1. Enable 2-Factor Authentication on your Google account
+2. Go to Google Account → Security → App Passwords
+3. Generate an App Password for "Mail"
+4. Use it as `EMAIL_PASS` in `.env`
+
+---
+
+## 📝 License
+
 MIT
